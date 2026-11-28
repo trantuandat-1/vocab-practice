@@ -1,1 +1,588 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiếng Anh 9 – Vocabulary Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#5b5ef4;
+  --primary-light:#eeeeff;
+  --accent:#ff6b6b;
+  --green:#27ae60;
+  --green-light:#eafaf1;
+  --red:#e74c3c;
+  --red-light:#fdecea;
+  --text:#1a1a2e;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --shadow:0 4px 24px rgba(91,94,244,.10);
+  --radius:16px;
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:0}
+.app{max-width:640px;margin:0 auto;padding:1.5rem 1rem 4rem}
+header{text-align:center;margin-bottom:1.5rem}
+header h1{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:700;color:var(--primary);line-height:1.2}
+header p{color:var(--muted);font-size:.9rem;margin-top:.25rem}
 
+/* Unit filter */
+.unit-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:1.25rem}
+.u-btn{padding:5px 12px;border-radius:20px;border:2px solid var(--border);background:#fff;color:var(--muted);font-size:.78rem;font-weight:700;cursor:pointer;transition:all .15s;font-family:'Nunito',sans-serif}
+.u-btn.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.u-btn#u0.on{background:#1a1a2e;border-color:#1a1a2e;color:#fff}
+
+/* Mode tabs */
+.mode-tabs{display:flex;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:6px;gap:4px;margin-bottom:1.25rem}
+.m-btn{flex:1;padding:8px;border-radius:10px;border:none;background:transparent;font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:5px}
+.m-btn.on{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(91,94,244,.25)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
+.stat{background:#fff;border-radius:12px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat-n{font-size:1.6rem;font-weight:800;color:var(--primary)}
+.stat-n.green{color:var(--green)}
+.stat-l{font-size:.72rem;color:var(--muted);margin-top:2px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+
+/* Progress */
+.prog-bar{height:6px;background:var(--border);border-radius:3px;margin-bottom:1rem;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--primary),#8b5cf6);border-radius:3px;transition:width .4s}
+
+/* Flashcard */
+.card-scene{perspective:1200px;margin-bottom:1rem;cursor:pointer}
+.card-3d{width:100%;min-height:220px;border-radius:var(--radius);transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);position:relative}
+.card-3d.flipped{transform:rotateY(180deg)}
+.card-face{position:absolute;width:100%;min-height:220px;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;text-align:center;backface-visibility:hidden;box-shadow:var(--shadow)}
+.card-front{background:#fff;border:2px solid var(--primary-light)}
+.card-back{background:var(--primary);color:#fff;transform:rotateY(180deg)}
+.card-pos-badge{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--primary-light);color:var(--primary);margin-bottom:.5rem;letter-spacing:.04em;text-transform:uppercase}
+.card-back .card-pos-badge{background:rgba(255,255,255,.2);color:#fff}
+.card-word{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:700;color:var(--text);margin-bottom:.25rem}
+.card-back .card-word{color:#fff}
+.card-ipa{font-size:.9rem;color:var(--muted);margin-bottom:.5rem}
+.card-back .card-ipa{color:rgba(255,255,255,.75)}
+.card-vi{font-size:1.3rem;font-weight:700;color:#fff;margin-top:.25rem}
+.card-tap{font-size:.75rem;color:var(--muted);margin-top:1rem;opacity:.7}
+.card-unit-tag{position:absolute;top:12px;right:14px;font-size:.7rem;font-weight:700;color:var(--muted);background:var(--bg);padding:2px 8px;border-radius:20px}
+.card-back .card-unit-tag{background:rgba(255,255,255,.2);color:#fff}
+
+/* Nav */
+.card-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:.75rem}
+.nav-btn{width:40px;height:40px;border-radius:50%;border:2px solid var(--border);background:#fff;color:var(--text);cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.nav-btn:hover{border-color:var(--primary);color:var(--primary)}
+.card-count{font-size:.85rem;font-weight:700;color:var(--muted);min-width:60px;text-align:center}
+.fc-actions{display:flex;gap:10px;justify-content:center;margin-bottom:.5rem}
+.fc-btn{padding:10px 22px;border-radius:12px;border:none;cursor:pointer;font-size:.9rem;font-weight:700;font-family:'Nunito',sans-serif;transition:all .15s;display:flex;align-items:center;gap:6px}
+.fc-btn:active{transform:scale(.97)}
+.btn-know{background:var(--green-light);color:var(--green)}
+.btn-learn{background:var(--red-light);color:var(--red)}
+
+/* Quiz / MC */
+.quiz-q-box{background:#fff;border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;box-shadow:var(--shadow);text-align:center;border:2px solid var(--primary-light)}
+.quiz-label{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem}
+.quiz-word{font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:700;color:var(--text);margin-bottom:.25rem}
+.quiz-ipa{font-size:.85rem;color:var(--muted)}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.opt{padding:12px 14px;border-radius:12px;border:2px solid var(--border);background:#fff;color:var(--text);cursor:pointer;font-size:.88rem;font-weight:600;font-family:'Nunito',sans-serif;text-align:left;transition:all .15s;line-height:1.35}
+.opt:hover:not(:disabled){border-color:var(--primary);background:var(--primary-light)}
+.opt.correct{background:var(--green-light);border-color:var(--green);color:var(--green)}
+.opt.wrong{background:var(--red-light);border-color:var(--red);color:var(--red)}
+.opt:disabled{cursor:default}
+
+/* Spelling */
+.spell-q-box{background:#fff;border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;box-shadow:var(--shadow);text-align:center;border:2px solid var(--primary-light)}
+.spell-vi{font-size:1.5rem;font-weight:800;color:var(--text);margin-bottom:.25rem}
+.spell-hint-row{display:flex;gap:4px;align-items:center;justify-content:center;margin-bottom:.25rem}
+.spell-input-row{display:flex;gap:8px;margin-bottom:.75rem}
+.spell-input-row input{flex:1;padding:11px 14px;border-radius:12px;border:2px solid var(--border);font-size:1rem;font-family:'Nunito',sans-serif;font-weight:600;color:var(--text);background:#fff;outline:none;transition:border .15s}
+.spell-input-row input:focus{border-color:var(--primary)}
+.spell-input-row button{padding:11px 16px;border-radius:12px;border:2px solid var(--border);background:#fff;font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--muted);transition:all .15s;white-space:nowrap}
+.spell-input-row .check-btn{background:var(--primary);border-color:var(--primary);color:#fff}
+.spell-input-row .check-btn:hover{background:#4849d4}
+.feedback{padding:10px 14px;border-radius:12px;font-size:.9rem;font-weight:700;margin-bottom:.75rem;text-align:center;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--green-light);color:var(--green)}
+.feedback.bad{background:var(--red-light);color:var(--red)}
+
+/* Result */
+.result-box{background:#fff;border-radius:var(--radius);padding:2.5rem 1.5rem;text-align:center;box-shadow:var(--shadow)}
+.result-emoji{font-size:3rem;margin-bottom:.5rem}
+.result-score{font-family:'Baloo 2',cursive;font-size:3rem;font-weight:700;color:var(--primary);margin-bottom:.25rem}
+.result-msg{color:var(--muted);font-size:.95rem;margin-bottom:1.25rem}
+.restart-btn{padding:11px 28px;border-radius:12px;border:none;background:var(--primary);color:#fff;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .15s}
+.restart-btn:hover{background:#4849d4}
+
+/* Nav count right */
+.quiz-count{text-align:right;font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:.5rem}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>📚 Tiếng Anh 9</h1>
+    <p>Vocabulary Practice — Global Success Glossary</p>
+  </header>
+
+  <div class="unit-row" id="unit-row"></div>
+
+  <div class="mode-tabs">
+    <button class="m-btn on" id="m-flash" onclick="setMode('flash')">🃏 Flashcards</button>
+    <button class="m-btn" id="m-mc" onclick="setMode('mc')">✅ Multiple Choice</button>
+    <button class="m-btn" id="m-spell" onclick="setMode('spell')">✏️ Spelling</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="s-total">0</div><div class="stat-l">Words</div></div>
+    <div class="stat"><div class="stat-n green" id="s-known">0</div><div class="stat-l">Known</div></div>
+    <div class="stat"><div class="stat-n" id="s-score">—</div><div class="stat-l">Quiz Score</div></div>
+  </div>
+
+  <!-- FLASHCARD VIEW -->
+  <div id="view-flash">
+    <div class="prog-bar"><div class="prog-fill" id="fc-prog" style="width:0%"></div></div>
+    <div class="card-scene" onclick="flipCard()">
+      <div class="card-3d" id="card3d">
+        <div class="card-face card-front">
+          <span class="card-unit-tag" id="cf-unit"></span>
+          <div class="card-pos-badge" id="cf-pos"></div>
+          <div class="card-word" id="cf-word"></div>
+          <div class="card-ipa" id="cf-ipa"></div>
+          <div class="card-tap">Tap to see meaning</div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-unit-tag" id="cb-unit"></span>
+          <div class="card-pos-badge" id="cb-pos"></div>
+          <div class="card-word" id="cb-word"></div>
+          <div class="card-ipa" id="cb-ipa"></div>
+          <div class="card-vi" id="cb-vi"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-nav">
+      <button class="nav-btn" onclick="prevCard()">&#8592;</button>
+      <span class="card-count" id="fc-count"></span>
+      <button class="nav-btn" onclick="nextCard()">&#8594;</button>
+    </div>
+    <div class="fc-actions">
+      <button class="fc-btn btn-learn" onclick="markCard(false)">🔄 Still learning</button>
+      <button class="fc-btn btn-know" onclick="markCard(true)">✓ I know this!</button>
+    </div>
+  </div>
+
+  <!-- MC VIEW -->
+  <div id="view-mc" style="display:none">
+    <div id="mc-body"></div>
+  </div>
+
+  <!-- SPELL VIEW -->
+  <div id="view-spell" style="display:none">
+    <div id="spell-body"></div>
+  </div>
+</div>
+
+<script>
+const V=[
+  {w:"artisan",pos:"n",ipa:"/ˌɑːtɪˈzæn/",vi:"thợ làm nghề thủ công",u:1},
+  {w:"community",pos:"n",ipa:"/kəˈmjuːnəti/",vi:"cộng đồng",u:1},
+  {w:"community helper",pos:"n",ipa:"/kəˈmjuːnəti ˈhelpə/",vi:"người phục vụ cộng đồng",u:1},
+  {w:"craft village",pos:"n",ipa:"/ˌkrɑːft ˈvɪlɪdʒ/",vi:"làng nghề thủ công",u:1},
+  {w:"cut down on",pos:"v",ipa:"/kʌt daʊn ɒn/",vi:"cắt giảm",u:1},
+  {w:"delivery person",pos:"n",ipa:"/dɪˈlɪvəri ˈpɜːsn/",vi:"nhân viên giao hàng",u:1},
+  {w:"electrician",pos:"n",ipa:"/ɪˌlekˈtrɪʃn/",vi:"thợ điện",u:1},
+  {w:"facilities",pos:"n",ipa:"/fəˈsɪlətiz/",vi:"cơ sở vật chất",u:1},
+  {w:"firefighter",pos:"n",ipa:"/ˈfaɪəfaɪtə/",vi:"lính cứu hoả",u:1},
+  {w:"fragrance",pos:"n",ipa:"/ˈfreɪɡrəns/",vi:"hương thơm",u:1},
+  {w:"function",pos:"n",ipa:"/ˈfʌŋkʃn/",vi:"chức năng",u:1},
+  {w:"garbage collector",pos:"n",ipa:"/ˈɡɑːbɪdʒ kəˈlektə/",vi:"nhân viên dọn vệ sinh",u:1},
+  {w:"get on with",pos:"v",ipa:"/ɡet ɒn wɪð/",vi:"hòa thuận, đối xử tốt với",u:1},
+  {w:"hand down",pos:"v",ipa:"/hænd daʊn/",vi:"truyền lại",u:1},
+  {w:"handicraft",pos:"n",ipa:"/ˈhændɪkrɑːft/",vi:"sản phẩm thủ công",u:1},
+  {w:"look around",pos:"v",ipa:"/lʊk əˈraʊnd/",vi:"ngắm nghía xung quanh",u:1},
+  {w:"original",pos:"adj",ipa:"/əˈrɪdʒənl/",vi:"nguyên bản",u:1},
+  {w:"pass down",pos:"v",ipa:"/pɑːs daʊn/",vi:"truyền lại",u:1},
+  {w:"police officer",pos:"n",ipa:"/pəˈliːs ˈɒfɪsə/",vi:"công an",u:1},
+  {w:"pottery",pos:"n",ipa:"/ˈpɒtəri/",vi:"đồ gốm",u:1},
+  {w:"preserve",pos:"v",ipa:"/prɪˈzɜːv/",vi:"bảo tồn",u:1},
+  {w:"run out of",pos:"v",ipa:"/rʌn aʊt əv/",vi:"hết, cạn kiệt",u:1},
+  {w:"speciality",pos:"n",ipa:"/ˌspeʃiˈæləti/",vi:"đặc sản",u:1},
+  {w:"suburb",pos:"n",ipa:"/ˈsʌbɜːb/",vi:"vùng ngoại ô",u:1},
+  {w:"tourist attraction",pos:"n",ipa:"/ˈtʊərɪst əˈtrækʃn/",vi:"điểm du lịch",u:1},
+  {w:"bustling",pos:"adj",ipa:"/ˈbʌslɪŋ/",vi:"hối hả, nhộn nhịp, náo nhiệt",u:2},
+  {w:"carry out",pos:"v",ipa:"/ˈkæri aʊt/",vi:"tiến hành, thực hiện",u:2},
+  {w:"come down with",pos:"v",ipa:"/kʌm daʊn wɪð/",vi:"bị ốm (vì bệnh gì)",u:2},
+  {w:"concrete jungle",pos:"n",ipa:"/ˌkɒŋkriːt ˈdʒʌŋɡl/",vi:"rừng bê tông",u:2},
+  {w:"congested",pos:"adj",ipa:"/kənˈdʒestɪd/",vi:"tắc nghẽn (giao thông)",u:2},
+  {w:"construction site",pos:"n",ipa:"/kənˈstrʌkʃn saɪt/",vi:"công trường xây dựng",u:2},
+  {w:"downtown",pos:"n",ipa:"/ˌdaʊnˈtaʊn/",vi:"khu trung tâm thành phố",u:2},
+  {w:"get around",pos:"v",ipa:"/ɡet əˈraʊnd/",vi:"di chuyển từ nơi này đến nơi khác",u:2},
+  {w:"hang out with",pos:"v",ipa:"/hæŋ aʊt wɪð/",vi:"đi chơi (cùng ai)",u:2},
+  {w:"hygiene",pos:"n",ipa:"/ˈhaɪdʒiːn/",vi:"vệ sinh, vấn đề về vệ sinh",u:2},
+  {w:"itchy",pos:"adj",ipa:"/ˈɪtʃi/",vi:"ngứa, gây ngứa",u:2},
+  {w:"leftover",pos:"n",ipa:"/ˈleftəʊvə/",vi:"thức ăn thừa",u:2},
+  {w:"liveable",pos:"adj",ipa:"/ˈlɪvəbl/",vi:"(nơi, địa điểm) đáng sống",u:2},
+  {w:"metro",pos:"n",ipa:"/ˈmetrəʊ/",vi:"hệ thống tàu điện ngầm",u:2},
+  {w:"pricey",pos:"adj",ipa:"/ˈpraɪsi/",vi:"đắt đỏ",u:2},
+  {w:"process",pos:"v",ipa:"/ˈprəʊses/",vi:"xử lý",u:2},
+  {w:"public amenities",pos:"n",ipa:"/ˈpʌblɪk əˈmiːnətiz/",vi:"những tiện ích công cộng",u:2},
+  {w:"rush hour",pos:"n",ipa:"/ˈrʌʃ aʊə/",vi:"giờ cao điểm",u:2},
+  {w:"sky train",pos:"n",ipa:"/skaɪ treɪn/",vi:"tàu điện trên không",u:2},
+  {w:"tram",pos:"n",ipa:"/træm/",vi:"xe điện",u:2},
+  {w:"underground",pos:"n",ipa:"/ˌʌndəˈɡraʊnd/",vi:"hệ thống tàu điện ngầm",u:2},
+  {w:"accomplish",pos:"v",ipa:"/əˈkʌmplɪʃ/",vi:"hoàn thành, đạt được",u:3},
+  {w:"additional",pos:"adj",ipa:"/əˈdɪʃənl/",vi:"thêm, thêm vào",u:3},
+  {w:"anxiety",pos:"n",ipa:"/æŋˈzaɪəti/",vi:"nỗi lo, mối bận khoăn",u:3},
+  {w:"appropriately",pos:"adv",ipa:"/əˈprəʊpriətli/",vi:"phù hợp, thích đáng",u:3},
+  {w:"assignment",pos:"n",ipa:"/əˈsaɪnmənt/",vi:"nhiệm vụ, bài tập",u:3},
+  {w:"counsellor",pos:"n",ipa:"/ˈkaʊnsələ/",vi:"cố vấn, người tư vấn",u:3},
+  {w:"deadline",pos:"n",ipa:"/ˈdedlaɪn/",vi:"thời hạn cuối cùng",u:3},
+  {w:"delay",pos:"v",ipa:"/dɪˈleɪ/",vi:"(làm) chậm trễ, trì hoãn",u:3},
+  {w:"distraction",pos:"n",ipa:"/dɪˈstrækʃn/",vi:"điều làm sao lãng",u:3},
+  {w:"due date",pos:"n",ipa:"/ˈdjuː deɪt/",vi:"hạn chót hoàn thành việc",u:3},
+  {w:"fattening",pos:"adj",ipa:"/ˈfætnɪŋ/",vi:"gây béo phì",u:3},
+  {w:"mental",pos:"adj",ipa:"/ˈmentl/",vi:"(thuộc) tinh thần, trí tuệ",u:3},
+  {w:"minimise",pos:"v",ipa:"/ˈmɪnɪmaɪz/",vi:"giảm đến mức tối thiểu",u:3},
+  {w:"mood",pos:"n",ipa:"/muːd/",vi:"tâm trạng",u:3},
+  {w:"optimistic",pos:"adj",ipa:"/ˌɒptɪˈmɪstɪk/",vi:"lạc quan",u:3},
+  {w:"physical",pos:"adj",ipa:"/ˈfɪzɪkl/",vi:"(thuộc) cơ thể, thân thể",u:3},
+  {w:"priority",pos:"n",ipa:"/praɪˈɒrəti/",vi:"sự ưu tiên",u:3},
+  {w:"stressed out",pos:"adj",ipa:"/strest aʊt/",vi:"căng thẳng",u:3},
+  {w:"well-balanced",pos:"adj",ipa:"/ˌwel ˈbæləns t/",vi:"cân bằng, đúng mức",u:3},
+  {w:"ancient",pos:"adj",ipa:"/ˈeɪnʃənt/",vi:"cổ đại, lâu đời",u:4},
+  {w:"anniversary",pos:"n",ipa:"/ˌænɪˈvɜːsəri/",vi:"ngày kỉ niệm",u:4},
+  {w:"barefoot",pos:"adj",ipa:"/ˈbeəfʊt/",vi:"chân trần",u:4},
+  {w:"basic",pos:"adj",ipa:"/ˈbeɪsɪk/",vi:"cơ bản",u:4},
+  {w:"castle",pos:"n",ipa:"/ˈkɑːsl/",vi:"lâu đài",u:4},
+  {w:"communal",pos:"adj",ipa:"/kəˈmjuːnl/",vi:"dùng chung, thuộc cộng đồng",u:4},
+  {w:"complex",pos:"n",ipa:"/ˈkɒmpleks/",vi:"khu phức hợp, quần thể",u:4},
+  {w:"deep-rooted",pos:"adj",ipa:"/ˌdiːp ˈruːtɪd/",vi:"lâu đời, ăn sâu bén rễ",u:4},
+  {w:"face to face",pos:"adv",ipa:"/ˌfeɪs tə ˈfeɪs/",vi:"trực tiếp, trực diện",u:4},
+  {w:"fish and chips",pos:"n",ipa:"/ˌfɪʃ ən ˈtʃɪps/",vi:"món cá và khoai tây rán",u:4},
+  {w:"found",pos:"v",ipa:"/faʊnd/",vi:"thành lập",u:4},
+  {w:"generation",pos:"n",ipa:"/ˌdʒenəˈreɪʃn/",vi:"thế hệ",u:4},
+  {w:"monument",pos:"n",ipa:"/ˈmɒnjumənt/",vi:"tượng đài",u:4},
+  {w:"observe",pos:"v",ipa:"/əbˈzɜːv/",vi:"duy trì, tuân theo",u:4},
+  {w:"occupied",pos:"adj",ipa:"/ˈɒkjupaɪd/",vi:"có người ở",u:4},
+  {w:"occupy",pos:"v",ipa:"/ˈɒkjupaɪ/",vi:"chiếm giữ",u:4},
+  {w:"promote",pos:"v",ipa:"/prəˈməʊt/",vi:"thúc đẩy",u:4},
+  {w:"recognise",pos:"v",ipa:"/ˈrekəɡnaɪz/",vi:"công nhận",u:4},
+  {w:"religious",pos:"adj",ipa:"/rɪˈlɪdʒəs/",vi:"(thuộc) tôn giáo",u:4},
+  {w:"structure",pos:"n",ipa:"/ˈstrʌktʃə/",vi:"cấu trúc",u:4},
+  {w:"takeaway",pos:"n",ipa:"/ˈteɪkəweɪ/",vi:"đồ ăn bán sẵn (để mang về)",u:4},
+  {w:"amazing",pos:"adj",ipa:"/əˈmeɪzɪŋ/",vi:"ngạc nhiên ở mức đáng ngưỡng mộ",u:5},
+  {w:"army-like",pos:"adj",ipa:"/ˈɑːmi laɪk/",vi:"như trong quân đội",u:5},
+  {w:"brilliant",pos:"adj",ipa:"/ˈbrɪliənt/",vi:"rất ấn tượng, rất thông minh",u:5},
+  {w:"campus",pos:"n",ipa:"/ˈkæmpəs/",vi:"khuôn viên (của một trường học)",u:5},
+  {w:"confidence",pos:"n",ipa:"/ˈkɒnfɪdəns/",vi:"niềm tin, sự tin tưởng",u:5},
+  {w:"coral reef",pos:"n",ipa:"/ˈkɒrəl riːf/",vi:"rạn san hô",u:5},
+  {w:"eco-tour",pos:"n",ipa:"/ˈiːkəʊ ˌtʊə/",vi:"du lịch sinh thái",u:5},
+  {w:"embarrassing",pos:"adj",ipa:"/ɪmˈbærəsɪŋ/",vi:"làm ai bối rối, ngượng ngùng",u:5},
+  {w:"exhilarating",pos:"adj",ipa:"/ɪɡˈzɪləreitɪŋ/",vi:"đầy phấn khích",u:5},
+  {w:"experience",pos:"n",ipa:"/ɪkˈspɪəriəns/",vi:"sự trải nghiệm",u:5},
+  {w:"explore",pos:"v",ipa:"/ɪkˈsplɔː/",vi:"khám phá, tìm tòi và học hỏi",u:5},
+  {w:"fauna",pos:"n",ipa:"/ˈfɔːnə/",vi:"tất cả động vật của một khu vực",u:5},
+  {w:"flora",pos:"n",ipa:"/ˈflɔːrə/",vi:"tất cả thực vật của một khu vực",u:5},
+  {w:"lack",pos:"v",ipa:"/læk/",vi:"thiếu",u:5},
+  {w:"learn by rote",pos:"v",ipa:"/lɜːn baɪ rəʊt/",vi:"học vẹt",u:5},
+  {w:"memorable",pos:"adj",ipa:"/ˈmemərəbl/",vi:"đáng nhớ",u:5},
+  {w:"performance",pos:"n",ipa:"/pəˈfɔːməns/",vi:"buổi biểu diễn",u:5},
+  {w:"seabed",pos:"n",ipa:"/ˈsiːbed/",vi:"đáy biển",u:5},
+  {w:"snorkelling",pos:"n",ipa:"/ˈsnɔːkəlɪŋ/",vi:"môn thể thao bơi lặn",u:5},
+  {w:"theme",pos:"n",ipa:"/θiːm/",vi:"chủ đề, đề tài",u:5},
+  {w:"thrilling",pos:"adj",ipa:"/ˈθrɪlɪŋ/",vi:"rất phấn khích và rất vui",u:5},
+  {w:"touching",pos:"adj",ipa:"/ˈtʌtʃɪŋ/",vi:"gây xúc động, tạo cảm giác đồng cảm",u:5},
+  {w:"tribal dance",pos:"n",ipa:"/ˈtraɪbl dɑːns/",vi:"điệu múa của bộ tộc",u:5},
+  {w:"unpleasant",pos:"adj",ipa:"/ʌnˈpleznt/",vi:"không thoải mái, không vui vẻ",u:5},
+  {w:"democratic",pos:"adj",ipa:"/ˌdeməˈkrætɪk/",vi:"thuộc dân chủ",u:6},
+  {w:"dependent",pos:"adj",ipa:"/dɪˈpendənt/",vi:"lệ thuộc vào",u:6},
+  {w:"dye",pos:"v",ipa:"/daɪ/",vi:"nhuộm",u:6},
+  {w:"extended",pos:"adj",ipa:"/ɪkˈstendɪd/",vi:"nhiều thế hệ (trong một gia đình)",u:6},
+  {w:"family-oriented",pos:"adj",ipa:"/ˈfæməli ˈɔːriəntɪd/",vi:"hướng về, coi trọng gia đình",u:6},
+  {w:"gap",pos:"n",ipa:"/ɡæp/",vi:"khoảng cách",u:6},
+  {w:"household",pos:"n",ipa:"/ˈhaʊshəʊld/",vi:"hộ gia đình",u:6},
+  {w:"lifestyle",pos:"n",ipa:"/ˈlaɪfstaɪl/",vi:"lối sống",u:6},
+  {w:"memorise",pos:"v",ipa:"/ˈmeməraɪz/",vi:"ghi nhớ",u:6},
+  {w:"monk",pos:"n",ipa:"/mʌŋk/",vi:"nhà sư",u:6},
+  {w:"nuclear",pos:"adj",ipa:"/ˈnjuːkliə/",vi:"hai thế hệ (trong một gia đình)",u:6},
+  {w:"opportunity",pos:"n",ipa:"/ˌɒpəˈtjuːnəti/",vi:"cơ hội",u:6},
+  {w:"popularity",pos:"n",ipa:"/ˌpɒpjuˈlærəti/",vi:"sự phổ biến",u:6},
+  {w:"privacy",pos:"n",ipa:"/ˈprɪvəsi/",vi:"sự riêng tư",u:6},
+  {w:"promise",pos:"n",ipa:"/ˈprɒmɪs/",vi:"lời hứa, hứa",u:6},
+  {w:"pursue",pos:"v",ipa:"/pəˈsjuː/",vi:"theo đuổi",u:6},
+  {w:"replace",pos:"v",ipa:"/rɪˈpleɪs/",vi:"thay thế",u:6},
+  {w:"take notes",pos:"v",ipa:"/teɪk nəʊts/",vi:"ghi chép",u:6},
+  {w:"trend",pos:"n",ipa:"/trend/",vi:"xu hướng",u:6},
+  {w:"western",pos:"adj",ipa:"/ˈwestən/",vi:"thuộc phương Tây",u:6},
+  {w:"access",pos:"n",ipa:"/ˈækses/",vi:"tiếp cận, đến được",u:7},
+  {w:"annual",pos:"adj",ipa:"/ˈænjuəl/",vi:"(xảy ra) hàng năm",u:7},
+  {w:"biodiversity",pos:"n",ipa:"/ˌbaɪəʊdaɪˈvɜːsəti/",vi:"sự đa dạng sinh học",u:7},
+  {w:"coral",pos:"n",ipa:"/ˈkɒrəl/",vi:"san hô",u:7},
+  {w:"crazy",pos:"adj",ipa:"/ˈkreɪzi/",vi:"thích mê",u:7},
+  {w:"destination",pos:"n",ipa:"/ˌdestɪˈneɪʃn/",vi:"điểm đến",u:7},
+  {w:"ecosystem",pos:"n",ipa:"/ˈiːkəʊsɪstəm/",vi:"hệ sinh thái",u:7},
+  {w:"feature",pos:"n",ipa:"/ˈfiːtʃə/",vi:"đặc điểm",u:7},
+  {w:"locate",pos:"v",ipa:"/ləʊˈkeɪt/",vi:"định vị, đặt ở",u:7},
+  {w:"location",pos:"n",ipa:"/ləʊˈkeɪʃn/",vi:"địa điểm, nơi chốn",u:7},
+  {w:"majestic",pos:"adj",ipa:"/məˈdʒestɪk/",vi:"uy nghi, tráng lệ",u:7},
+  {w:"occur",pos:"v",ipa:"/əˈkɜː/",vi:"xảy ra",u:7},
+  {w:"paradise",pos:"n",ipa:"/ˈpærədaɪs/",vi:"thiên đường, nơi đẹp tuyệt trần",u:7},
+  {w:"peak",pos:"n",ipa:"/piːk/",vi:"đỉnh, đỉnh núi",u:7},
+  {w:"permission",pos:"n",ipa:"/pəˈmɪʃn/",vi:"sự cho phép",u:7},
+  {w:"permit",pos:"v",ipa:"/pəˈmɪt/",vi:"cho phép",u:7},
+  {w:"possess",pos:"v",ipa:"/pəˈzes/",vi:"có, sở hữu",u:7},
+  {w:"support",pos:"v",ipa:"/səˈpɔːt/",vi:"ủng hộ, giúp đỡ",u:7},
+  {w:"sustainable",pos:"adj",ipa:"/səˈsteɪnəbl/",vi:"bền vững",u:7},
+  {w:"travel destination",pos:"n",ipa:"/ˈtrævl ˌdestɪˈneɪʃn/",vi:"điểm đến du lịch",u:7},
+  {w:"urgent",pos:"adj",ipa:"/ˈɜːdʒənt/",vi:"gấp, cấp bách",u:7},
+  {w:"agency",pos:"n",ipa:"/ˈeɪdʒənsi/",vi:"hãng (du lịch)",u:8},
+  {w:"agent",pos:"n",ipa:"/ˈeɪdʒənt/",vi:"nhân viên hãng",u:8},
+  {w:"brochure",pos:"n",ipa:"/ˈbrəʊʃə/",vi:"quyển quảng cáo (du lịch)",u:8},
+  {w:"domestic tourism",pos:"n",ipa:"/dəˈmestɪk ˈtʊərɪzəm/",vi:"du lịch trong nước",u:8},
+  {w:"estimate",pos:"v",ipa:"/ˈestɪmeɪt/",vi:"tính toán",u:8},
+  {w:"fixed",pos:"adj",ipa:"/fɪkst/",vi:"cố định",u:8},
+  {w:"food tourism",pos:"n",ipa:"/fuːd ˈtʊərɪzəm/",vi:"du lịch ẩm thực",u:8},
+  {w:"graveyard",pos:"n",ipa:"/ˈɡreɪvjɑːd/",vi:"nghĩa địa",u:8},
+  {w:"holidaymaker",pos:"n",ipa:"/ˈhɒlɪdeɪmeɪkə/",vi:"người đi nghỉ",u:8},
+  {w:"homestay",pos:"n",ipa:"/ˈhəʊmsteɪ/",vi:"nhà trọ",u:8},
+  {w:"hop-on hop-off",pos:"n",ipa:"/hɒp ɒn hɒp ɒf/",vi:"tour xe buýt có thể lên xuống tại nhiều điểm",u:8},
+  {w:"hunt",pos:"v",ipa:"/hʌnt/",vi:"săn tìm",u:8},
+  {w:"itinerary",pos:"n",ipa:"/aɪˈtɪnərəri/",vi:"lịch trình",u:8},
+  {w:"loft",pos:"n",ipa:"/lɒft/",vi:"gác mái",u:8},
+  {w:"low season",pos:"n",ipa:"/ˈləʊ siːzn/",vi:"mùa (du lịch) vắng khách",u:8},
+  {w:"online app",pos:"n",ipa:"/ˌɒnˈlaɪn æp/",vi:"ứng dụng trên mạng",u:8},
+  {w:"package holiday",pos:"n",ipa:"/ˈpækɪdʒ hɒlɪdeɪ/",vi:"kì nghỉ trọn gói",u:8},
+  {w:"ruinous",pos:"adj",ipa:"/ˈruːɪnəs/",vi:"đổ nát",u:8},
+  {w:"self-guided",pos:"adj",ipa:"/self ˈɡaɪdɪd/",vi:"tự tổ chức",u:8},
+  {w:"shopping tourism",pos:"n",ipa:"/ˈʃɒpɪŋ ˈtʊərɪzəm/",vi:"du lịch mua sắm",u:8},
+  {w:"smooth",pos:"adj",ipa:"/smuːð/",vi:"trôi chảy",u:8},
+  {w:"wander",pos:"v",ipa:"/ˈwɒndə/",vi:"đạo chơi",u:8},
+  {w:"world-famous",pos:"adj",ipa:"/ˌwɜːld ˈfeɪməs/",vi:"nổi tiếng thế giới",u:8},
+  {w:"work out",pos:"v",ipa:"/wɜːk aʊt/",vi:"soạn thảo, lên (kế hoạch)",u:8},
+  {w:"bilingual",pos:"adj",ipa:"/baɪˈlɪŋɡwəl/",vi:"sử dụng được hai ngôn ngữ",u:9},
+  {w:"borrowed word",pos:"n",ipa:"/ˈbɒrəʊ wɜːd/",vi:"từ mượn",u:9},
+  {w:"concentric",pos:"adj",ipa:"/kənˈsentrɪk/",vi:"đồng tâm",u:9},
+  {w:"consist",pos:"v",ipa:"/kənˈsɪst/",vi:"bao gồm",u:9},
+  {w:"copy",pos:"v",ipa:"/ˈkɒpi/",vi:"chép lại",u:9},
+  {w:"establish",pos:"v",ipa:"/ɪˈstæblɪʃ/",vi:"thành lập",u:9},
+  {w:"exchange student",pos:"n",ipa:"/ɪksˈtʃeɪndʒ ˈstjuːdnt/",vi:"học sinh trao đổi",u:9},
+  {w:"Expanding Circle",pos:"n",ipa:"/ɪkˈspændɪŋ sɜːkl/",vi:"vòng tròn mở rộng",u:9},
+  {w:"first language",pos:"n",ipa:"/ˌfɜːst ˈlæŋɡwɪdʒ/",vi:"ngôn ngữ thứ nhất",u:9},
+  {w:"fluent",pos:"adj",ipa:"/ˈfluːənt/",vi:"trôi trảy, thành thạo",u:9},
+  {w:"go over",pos:"v",ipa:"/ɡəʊ ˈəʊvə/",vi:"ôn tập lại",u:9},
+  {w:"immigrant",pos:"n",ipa:"/ˈɪmɪɡrənt/",vi:"người nhập cư",u:9},
+  {w:"Inner Circle",pos:"n",ipa:"/ˌɪnə ˈsɜːkl/",vi:"vòng tròn bên trong",u:9},
+  {w:"look up",pos:"v",ipa:"/lʊk ʌp/",vi:"tra (từ điển)",u:9},
+  {w:"mean",pos:"v",ipa:"/miːn/",vi:"nghĩa là",u:9},
+  {w:"model",pos:"n",ipa:"/ˈmɒdl/",vi:"mô hình",u:9},
+  {w:"official language",pos:"n",ipa:"/əˌfɪʃl ˈlæŋɡwɪdʒ/",vi:"ngôn ngữ chính thức",u:9},
+  {w:"Outer Circle",pos:"n",ipa:"/ˌaʊtə ˈsɜːkl/",vi:"vòng tròn bên ngoài",u:9},
+  {w:"pick up",pos:"v",ipa:"/pɪk ʌp/",vi:"học (ngôn ngữ tự nhiên)",u:9},
+  {w:"propose",pos:"v",ipa:"/prəˈpəʊz/",vi:"đề xuất",u:9},
+  {w:"second language",pos:"n",ipa:"/ˌsekənd ˈlæŋɡwɪdʒ/",vi:"ngôn ngữ thứ hai",u:9},
+  {w:"standard",pos:"n",ipa:"/ˈstændəd/",vi:"chuẩn mực",u:9},
+  {w:"translate",pos:"v",ipa:"/trænsˈleɪt/",vi:"dịch",u:9},
+  {w:"variety",pos:"n",ipa:"/vəˈraɪəti/",vi:"biến thể",u:9},
+  {w:"vocabulary",pos:"n",ipa:"/vəˈkæbjələri/",vi:"từ vựng",u:9},
+  {w:"affect",pos:"v",ipa:"/əˈfekt/",vi:"gây ảnh hưởng",u:10},
+  {w:"appreciate",pos:"v",ipa:"/əˈpriːʃieɪt/",vi:"đánh giá cao",u:10},
+  {w:"climate change",pos:"n",ipa:"/ˈklaɪmət tʃeɪndʒ/",vi:"biến đổi khí hậu",u:10},
+  {w:"droppings",pos:"n",ipa:"/ˈdrɒpɪŋz/",vi:"phân (động vật)",u:10},
+  {w:"essential",pos:"adj",ipa:"/ɪˈsenʃl/",vi:"vô cùng quan trọng",u:10},
+  {w:"ecological balance",pos:"n",ipa:"/ˌiːkəˈlɒdʒɪkl ˈbæləns/",vi:"cân bằng sinh thái",u:10},
+  {w:"fascinating",pos:"adj",ipa:"/ˈfæsɪneɪtɪŋ/",vi:"rất thú vị và hấp dẫn",u:10},
+  {w:"fertilizer",pos:"n",ipa:"/ˈfɜːtəlaɪzə/",vi:"phân bón",u:10},
+  {w:"food chain",pos:"n",ipa:"/ˈfuːd tʃeɪn/",vi:"chuỗi thức ăn",u:10},
+  {w:"grassland",pos:"n",ipa:"/ˈɡrɑːslænd/",vi:"khu vực đồng cỏ",u:10},
+  {w:"habitat",pos:"n",ipa:"/ˈhæbɪtæt/",vi:"môi trường sống của động thực vật",u:10},
+  {w:"harm",pos:"v",ipa:"/hɑːm/",vi:"làm hại",u:10},
+  {w:"landform",pos:"n",ipa:"/ˈlændfɔːm/",vi:"dạng địa hình, địa mạo",u:10},
+  {w:"nature reserve",pos:"n",ipa:"/ˈnetʃə rɪˈzɜːv/",vi:"khu bảo tồn thiên nhiên",u:10},
+  {w:"orbit",pos:"v",ipa:"/ˈɔːbɪt/",vi:"quay quanh quỹ đạo",u:10},
+  {w:"outer space",pos:"n",ipa:"/ˌaʊtə ˈspeɪs/",vi:"ngoài vũ trụ",u:10},
+  {w:"pesticide",pos:"n",ipa:"/ˈpestɪsaɪd/",vi:"thuốc diệt cỏ",u:10},
+  {w:"pole",pos:"n",ipa:"/pəʊl/",vi:"cực (bắc/nam)",u:10},
+  {w:"threat",pos:"n",ipa:"/θret/",vi:"nỗi đe doa",u:10},
+  {w:"vital",pos:"adj",ipa:"/ˈvaɪtl/",vi:"quan trọng mức sống còn",u:10},
+  {w:"3D printer",pos:"n",ipa:"/ˌθriː diː ˈprɪntə/",vi:"máy in 3D",u:11},
+  {w:"aluminium",pos:"n",ipa:"/ˌæljəˈmɪniəm/",vi:"nhôm",u:11},
+  {w:"camcorder",pos:"n",ipa:"/ˈkæmkɔːdə/",vi:"máy quay phim xách tay",u:11},
+  {w:"cardboard",pos:"n",ipa:"/ˈkɑːdbɔːd/",vi:"bìa cứng, các tông",u:11},
+  {w:"copper",pos:"n",ipa:"/ˈkɒpə/",vi:"đồng",u:11},
+  {w:"e-reader",pos:"n",ipa:"/ˈiː riːdə/",vi:"máy đọc sách điện tử",u:11},
+  {w:"leaflet",pos:"n",ipa:"/ˈliːflət/",vi:"tờ rơi (để quảng cáo)",u:11},
+  {w:"plastic",pos:"n",ipa:"/ˈplæstɪk/",vi:"chất dẻo",u:11},
+  {w:"portable",pos:"adj",ipa:"/ˈpɔːtəbl/",vi:"có thể mang theo, xách tay",u:11},
+  {w:"portable music player",pos:"n",ipa:"/ˈpɔːtəbl ˈmjuːzɪk ˌpleɪə/",vi:"máy nghe nhạc cầm tay",u:11},
+  {w:"robotic vacuum cleaner",pos:"n",ipa:"/rəʊˈbɒtɪk ˈvækjuːm ˌkliːnə/",vi:"robot hút bụi tự động",u:11},
+  {w:"rubber",pos:"n",ipa:"/ˈrʌbə/",vi:"cao su",u:11},
+  {w:"self-portrait",pos:"n",ipa:"/ˌself ˈpɔːtreɪt/",vi:"ảnh chân dung tự chụp",u:11},
+  {w:"smartwatch",pos:"n",ipa:"/ˈsmɑːtwɒtʃ/",vi:"đồng hồ thông minh",u:11},
+  {w:"steel",pos:"n",ipa:"/stiːl/",vi:"thép",u:11},
+  {w:"stylish",pos:"adj",ipa:"/ˈstaɪlɪʃ/",vi:"hợp thời trang, kiểu cách",u:11},
+  {w:"suck",pos:"v",ipa:"/sʌk/",vi:"hút",u:11},
+  {w:"touchscreen",pos:"n",ipa:"/ˈtʌtʃskriːn/",vi:"màn hình cảm ứng",u:11},
+  {w:"virtual",pos:"adj",ipa:"/ˈvɜːtʃuəl/",vi:"ảo",u:11},
+  {w:"window shade",pos:"n",ipa:"/ˈwɪndəʊ ʃeɪd/",vi:"mành cửa sổ",u:11},
+  {w:"wireless",pos:"adj",ipa:"/ˈwaɪələs/",vi:"không dây, vô tuyến",u:11},
+  {w:"agriculture engineering",pos:"n",ipa:"/ˈæɡrɪkʌltʃə ˌendʒɪˈnɪərɪŋ/",vi:"ngành kĩ sư nông nghiệp",u:12},
+  {w:"assembly worker",pos:"n",ipa:"/əˈsembli ˈwɜːkə/",vi:"công nhân dây chuyền",u:12},
+  {w:"bartender",pos:"n",ipa:"/ˈbɑːtendə/",vi:"thợ pha chế đồ uống có cồn",u:12},
+  {w:"career",pos:"n",ipa:"/kəˈrɪə/",vi:"sự nghiệp",u:12},
+  {w:"cashier",pos:"n",ipa:"/kæˈʃɪə/",vi:"thu ngân",u:12},
+  {w:"decisive",pos:"adj",ipa:"/dɪˈsaɪsɪv/",vi:"quyết đoán",u:12},
+  {w:"demanding",pos:"adj",ipa:"/dɪˈmɑːndɪŋ/",vi:"(yêu cầu) khắt khe, phức tạp",u:12},
+  {w:"fabric",pos:"n",ipa:"/ˈfæbrɪk/",vi:"vải vóc",u:12},
+  {w:"garment worker",pos:"n",ipa:"/ˈɡɑːmənt ˈwɜːkə/",vi:"công nhân may",u:12},
+  {w:"hand-eye coordination",pos:"n",ipa:"/hænd aɪ kəʊˌɔːdɪˈneɪʃn/",vi:"sự phối hợp tay và mắt",u:12},
+  {w:"hands-on",pos:"adj",ipa:"/ˌhændz ˈɒn/",vi:"có tính thực tiễn, thực hành",u:12},
+  {w:"inquiring",pos:"adj",ipa:"/ɪnˈkwaɪərɪŋ/",vi:"ham hỏi, tìm tòi",u:12},
+  {w:"knowledgeable",pos:"adj",ipa:"/ˈnɒlɪdʒəbl/",vi:"am hiểu, thông thạo",u:12},
+  {w:"mechanic",pos:"n",ipa:"/məˈkænɪk/",vi:"thợ sửa chữa",u:12},
+  {w:"orientation",pos:"n",ipa:"/ˌɔːriənˈteɪʃn/",vi:"sự định hướng",u:12},
+  {w:"repetitive",pos:"adj",ipa:"/rɪˈpetətɪv/",vi:"lặp đi lặp lại",u:12},
+  {w:"rewarding",pos:"adj",ipa:"/rɪˈwɔːdɪŋ/",vi:"bổ ích, xứng đáng",u:12},
+  {w:"sew",pos:"v",ipa:"/səʊ/",vi:"khâu, may vá",u:12},
+  {w:"software engineer",pos:"n",ipa:"/ˈsɒftweə endʒɪˈnɪə/",vi:"kĩ sư phần mềm",u:12},
+  {w:"surgeon",pos:"n",ipa:"/ˈsɜːdʒən/",vi:"bác sĩ phẫu thuật",u:12},
+  {w:"vocational",pos:"adj",ipa:"/vəʊˈkeɪʃənl/",vi:"thuộc về nghề nghiệp, hướng nghiệp",u:12},
+  {w:"well-paid",pos:"adj",ipa:"/ˌwel ˈpeɪd/",vi:"được trả lương cao",u:12}
+];
+
+let selUnits=new Set([1,2,3,4,5,6,7,8,9,10,11,12]);
+let fv=[...V],mode='flash',fcIdx=0,fcFlip=false,known=new Set();
+let qScore=0,qTotal=0,qWords=[],qIdx=0;
+let spWords=[],spIdx=0,spScore=0;
+
+function sh(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function buildUnits(){
+  const r=document.getElementById('unit-row');
+  r.innerHTML='<button class="u-btn on" id="u0" onclick="togU(0)">All</button>';
+  for(let i=1;i<=12;i++)r.innerHTML+=`<button class="u-btn on" id="u${i}" onclick="togU(${i})">Unit ${i}</button>`;
+}
+function togU(u){
+  if(u===0){const a=selUnits.size===12;if(a)selUnits.clear();else for(let i=1;i<=12;i++)selUnits.add(i);}
+  else{selUnits.has(u)?selUnits.delete(u):selUnits.add(u);}
+  if(selUnits.size===0)for(let i=1;i<=12;i++)selUnits.add(i);
+  for(let i=1;i<=12;i++)document.getElementById('u'+i).className='u-btn'+(selUnits.has(i)?' on':'');
+  document.getElementById('u0').className='u-btn'+(selUnits.size===12?' on':'');
+  refresh();
+}
+function refresh(){
+  fv=V.filter(x=>selUnits.has(x.u));known=new Set();fcIdx=0;fcFlip=false;qScore=0;qTotal=0;
+  updStats();
+  if(mode==='flash')renderFC();
+  else if(mode==='mc')startMC();
+  else startSp();
+}
+function updStats(){
+  document.getElementById('s-total').textContent=fv.length;
+  document.getElementById('s-known').textContent=known.size;
+  document.getElementById('s-score').textContent=qTotal>0?Math.round(qScore/qTotal*100)+'%':'—';
+}
+function setMode(m){
+  mode=m;
+  ['flash','mc','spell'].forEach(x=>{document.getElementById('view-'+x).style.display='none';document.getElementById('m-'+x).className='m-btn';});
+  document.getElementById('view-'+m).style.display='block';
+  document.getElementById('m-'+m).className='m-btn on';
+  if(m==='flash')renderFC();
+  else if(m==='mc')startMC();
+  else startSp();
+}
+
+// FLASHCARD
+function renderFC(){
+  if(!fv.length)return;
+  fcIdx=Math.max(0,Math.min(fcIdx,fv.length-1));
+  const v=fv[fcIdx];
+  ['cf-unit','cb-unit'].forEach(id=>document.getElementById(id).textContent='Unit '+v.u);
+  ['cf-pos','cb-pos'].forEach(id=>document.getElementById(id).textContent=v.pos);
+  ['cf-word','cb-word'].forEach(id=>document.getElementById(id).textContent=v.w);
+  ['cf-ipa','cb-ipa'].forEach(id=>document.getElementById(id).textContent=v.ipa);
+  document.getElementById('cb-vi').textContent=v.vi;
+  document.getElementById('fc-count').textContent=(fcIdx+1)+' / '+fv.length;
+  document.getElementById('fc-prog').style.width=((fcIdx+1)/fv.length*100)+'%';
+  document.getElementById('card3d').className='card-3d'+(fcFlip?' flipped':'');
+}
+function flipCard(){fcFlip=!fcFlip;renderFC();}
+function nextCard(){fcIdx=(fcIdx+1)%fv.length;fcFlip=false;renderFC();}
+function prevCard(){fcIdx=(fcIdx-1+fv.length)%fv.length;fcFlip=false;renderFC();}
+function markCard(k){k?known.add(fv[fcIdx].w):known.delete(fv[fcIdx].w);updStats();nextCard();}
+
+// MC
+function startMC(){qWords=sh([...fv]);qIdx=0;qScore=0;qTotal=0;updStats();renderMC();}
+function renderMC(){
+  const c=document.getElementById('mc-body');
+  if(qIdx>=qWords.length){
+    const p=qTotal>0?Math.round(qScore/qTotal*100):0;
+    const e=p>=80?'🎉':p>=60?'👍':'💪';
+    const msg=p>=80?'Xuất sắc!':p>=60?'Tốt lắm, cố lên!':'Ôn thêm nhé!';
+    c.innerHTML=`<div class="result-box"><div class="result-emoji">${e}</div><div class="result-score">${p}%</div><div class="result-msg">${qScore}/${qTotal} câu đúng — ${msg}</div><button class="restart-btn" onclick="startMC()">🔄 Làm lại</button></div>`;
+    updStats();return;
+  }
+  const v=qWords[qIdx];
+  const oth=fv.filter(x=>x.w!==v.w);sh(oth);
+  const opts=sh([v,...oth.slice(0,3)]);
+  const p=Math.round(qIdx/qWords.length*100);
+  c.innerHTML=`<div class="prog-bar"><div class="prog-fill" style="width:${p}%"></div></div>
+  <div class="quiz-q-box"><div class="quiz-label">Nghĩa của từ này là gì?</div><div class="quiz-word">${v.w} <span style="font-size:.9rem;color:var(--muted)">(${v.pos})</span></div><div class="quiz-ipa">${v.ipa}</div></div>
+  <div class="options">${opts.map((o,i)=>`<button class="opt" onclick="ansM(${i},${o.w===v.w},this)">${o.vi}</button>`).join('')}</div>
+  <div class="quiz-count">${qIdx+1} / ${qWords.length}</div>`;
+}
+function ansM(i,ok,btn){
+  if(document.querySelectorAll('.opt[disabled]').length)return;
+  qTotal++;if(ok){qScore++;btn.className='opt correct';}
+  else{btn.className='opt wrong';document.querySelectorAll('.opt').forEach(b=>{if(b.textContent===qWords[qIdx].vi)b.className='opt correct';});}
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  updStats();setTimeout(()=>{qIdx++;renderMC();},1300);
+}
+
+// SPELLING
+function startSp(){spWords=sh([...fv]);spIdx=0;spScore=0;renderSp();}
+function renderSp(){
+  const c=document.getElementById('spell-body');
+  if(spIdx>=spWords.length){
+    const p=spWords.length?Math.round(spScore/spWords.length*100):0;
+    const e=p>=80?'🎉':p>=60?'👍':'💪';
+    const msg=p>=80?'Viết chính xác lắm!':p>=60?'Khá tốt, luyện thêm nhé!':'Cần luyện thêm cách viết!';
+    c.innerHTML=`<div class="result-box"><div class="result-emoji">${e}</div><div class="result-score">${p}%</div><div class="result-msg">${spScore}/${spWords.length} từ đúng — ${msg}</div><button class="restart-btn" onclick="startSp()">🔄 Làm lại</button></div>`;
+    return;
+  }
+  const v=spWords[spIdx];const p=Math.round(spIdx/spWords.length*100);
+  c.innerHTML=`<div class="prog-bar"><div class="prog-fill" style="width:${p}%"></div></div>
+  <div class="spell-q-box">
+    <div class="quiz-label">Viết từ tiếng Anh:</div>
+    <div class="spell-vi">${v.vi}</div>
+    <div class="spell-hint-row"><span style="font-size:.85rem;color:var(--muted)">${v.ipa}</span> <span style="background:var(--primary-light);color:var(--primary);padding:2px 8px;border-radius:20px;font-size:.72rem;font-weight:700;margin-left:6px">${v.pos}</span> <span style="color:var(--muted);font-size:.78rem;margin-left:6px">Unit ${v.u}</span></div>
+  </div>
+  <div class="spell-input-row">
+    <input type="text" id="sp-inp" placeholder="Nhập từ tiếng Anh..." autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')chkSp()"/>
+    <button onclick="hintSp()" style="color:var(--primary);border-color:var(--primary)">💡 Gợi ý</button>
+    <button class="check-btn" onclick="chkSp()">Kiểm tra</button>
+  </div>
+  <div class="feedback" id="sp-fb"></div>
+  <div class="quiz-count">${spIdx+1} / ${spWords.length}</div>`;
+  setTimeout(()=>{const el=document.getElementById('sp-inp');if(el)el.focus();},60);
+}
+function chkSp(){
+  const inp=document.getElementById('sp-inp'),fb=document.getElementById('sp-fb');
+  if(!inp||!fb)return;
+  const ans=inp.value.trim().toLowerCase(),cor=spWords[spIdx].w.toLowerCase();
+  if(!ans)return;
+  inp.disabled=true;document.querySelectorAll('.spell-input-row button').forEach(b=>b.disabled=true);
+  if(ans===cor){spScore++;fb.className='feedback show ok';fb.textContent='✓ Chính xác!';}
+  else{fb.className='feedback show bad';fb.textContent=`✗ Sai rồi. Đáp án: "${spWords[spIdx].w}"`;}
+  spIdx++;setTimeout(renderSp,1400);
+}
+function hintSp(){
+  const inp=document.getElementById('sp-inp');if(!inp)return;
+  const w=spWords[spIdx].w,cur=inp.value;
+  if(cur.length<w.length)inp.value=w.substring(0,cur.length+1);
+}
+
+buildUnits();refresh();
+</script>
+</body>
+</html>
